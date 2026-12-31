@@ -1,75 +1,24 @@
-# EMNIST Character Recognition: MLP vs. CNN
+# Handwritten character recognition on EMNIST Balanced
 
-## Overview
+I compared multilayer perceptrons (MLPs) and convolutional neural networks (CNNs) on 47 classes of handwritten digits and letters. The best CNN reached **89.85% test accuracy**, 2.58 percentage points above the best MLP.
 
-This project explores neural-network approaches to handwritten character classification using the **EMNIST Balanced** dataset. It compares a Multilayer Perceptron (MLP) with a series of Convolutional Neural Network (CNN) architectures implemented in PyTorch.
+## What I tried
 
-The project focuses on understanding how architecture choices and training techniques affect classification performance.
+In the [MLP notebook](notebooks/EMNIST_MLP_Architecture_Experiments.ipynb), I started with a small fully connected network and increased its capacity. I then tried batch normalization, dropout and different optimizer settings.
 
-## Dataset
-
-- **Dataset:** EMNIST Balanced
-- **Training samples:** 112,800
-- **Test samples:** 18,800
-- **Number of classes:** 47
-- **Image size:** 28 × 28 pixels
-- **Image format:** grayscale
-
-The dataset is downloaded automatically by the notebooks using `torchvision.datasets.EMNIST`.
-
-## Experiments
-
-### 1. Multilayer Perceptron (MLP)
-
-The MLP experiments investigate how network size, batch normalization, dropout, and optimizer settings affect performance.
-
-Notebook: [`EMNIST_MLP_Architecture_Experiments.ipynb`](notebooks/EMNIST_MLP_Architecture_Experiments.ipynb)
-
-### 2. Convolutional Neural Networks (CNNs)
-
-The CNN experiments progressively test:
-
-- Number of convolutional layers and channels
-- Padding and max pooling
-- Batch normalization
-- Dropout
-- Learning rates and learning-rate scheduling
-- Data augmentation
-- Global Average Pooling
-- Multi-layer convolutional blocks
-
-Notebook: [`EMNIST_CNN_Architecture_Experiments.ipynb`](notebooks/EMNIST_CNN_Architecture_Experiments.ipynb)
+In the [CNN notebook](notebooks/EMNIST_CNN_Architecture_Experiments.ipynb), I explored how much spatial detail to preserve as the network gets deeper. For example, I compared three-layer CNNs with and without a second max-pooling step. I also varied the channel counts and tested data augmentation, learning-rate scheduling and global average pooling.
 
 ## Results
-
-Best results observed in the original experiment runs:
 
 | Model | Best observed test accuracy |
 |---|---:|
 | MLP | 87.27% |
 | CNN | 89.85% |
 
-The best observed CNN result came from a two-block convolutional architecture using 32 and 64 channels, batch normalization, max pooling, and dropout.
+The highest-scoring CNN used two convolutional blocks with 32 and 64 channels, batch normalization, max pooling and dropout. Several settings changed across experiments, so the results don't isolate how much each change contributed.
 
-These results are observations from individual runs, not guaranteed outcomes. Random initialization, data order, and hardware can affect reproduced results.
+I checked test accuracy during training and compared the best scores across runs. For a more reliable comparison, I would use a separate validation split to choose architectures and checkpoints, then evaluate the selected models on the test set across multiple random seeds.
 
-## Technologies
+## Running the notebooks
 
-- Python
-- PyTorch
-- Torchvision
-- NumPy
-- Matplotlib
-- Pandas
-
-## How to Run
-
-1. Clone or download this repository.
-2. Open either notebook in Jupyter Notebook or Visual Studio Code.
-3. Run the cells from top to bottom.
-
-The EMNIST dataset is downloaded automatically when the notebooks are run.
-
-## Purpose
-
-This project demonstrates hands-on experimentation with neural-network architectures, model evaluation, and training techniques for image classification.
+Open either notebook in Jupyter or VS Code with a Python environment that includes PyTorch, Torchvision, NumPy, Pandas and Matplotlib. Both notebooks download EMNIST Balanced through `torchvision.datasets.EMNIST`. The dataset contains 112,800 training images and 18,800 test images, each a 28 × 28 grayscale image.
